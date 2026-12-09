@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.zeus/
+preview/
+
+# Generated preview upload artefacts
+install-*qr*.png
+preview-url*.txt
+preview-payload.json
+preview-verification.json
+downloaded-preview.*
+
+# Private pairing configuration (copy helper-config.example.js)
+app-side/helper-config.js
+
+# Build and preview logs
+*.log
+
+.DS_Store
+Thumbs.db

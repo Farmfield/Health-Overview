@@ -1,0 +1,107 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1139582,
+    "appName": "Health Overview",
+    "appType": "app",
+    "version": {
+      "name": "1.0.10",
+      "code": 11
+    },
+    "icon": "icon.png",
+    "vender": "Farmfield",
+    "description": "Daily vitals, movement and nutrition in one overview"
+  },
+  "runtime": {
+    "apiVersion": {
+      "minVersion": "3.0.0",
+      "target": "3.0.0",
+      "compatible": "3.0.0"
+    }
+  },
+  "permissions": [
+    "device:os.ble",
+    "device:os.local_storage",
+    "data:user.hd.heart_rate",
+    "data:user.hd.stress",
+    "data:user.hd.sleep",
+    "data:user.hd.step",
+    "data:user.hd.distance",
+    "data:user.hd.fat_burning",
+    "data:user.hd.calorie"
+  ],
+  "targets": {
+    "active-max": {
+      "designWidth": 480,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food",
+            "page/goals"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active Max",
+          "deviceSource": 10813697
+        },
+        {
+          "name": "Active Max",
+          "deviceSource": 10813699
+        }
+      ]
+    },
+    "balance-2": {
+      "designWidth": 480,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food",
+            "page/goals"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Lyon",
+          "deviceSource": 9568512
+        },
+        {
+          "name": "LyonWN",
+          "deviceSource": 9568513
+        },
+        {
+          "name": "LyonW",
+          "deviceSource": 9568515
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572608
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572609
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572611
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Health Overview"
+    }
+  },
+  "defaultLanguage": "en-US"
+}
