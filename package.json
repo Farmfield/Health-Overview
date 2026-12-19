@@ -9,8 +9,8 @@
     "prebuild": "node scripts/init-config.cjs",
     "assets": "node scripts/assets.cjs",
     "render": "node scripts/render.cjs",
-    "build": "npm run assets && zeus build --device \"Amazfit Balance 2\"",
-    "build:active-max": "npm run assets && zeus build --device \"Amazfit Active Max\"",
+    "build": "npm run assets && node scripts/zeus.cjs build --device \"Amazfit Balance 2\"",
+    "build:active-max": "npm run assets && node scripts/zeus.cjs build --device \"Amazfit Active Max\"",
     "preview": "node scripts/init-config.cjs && node -r ./scripts/preview-qr.cjs ./node_modules/@zeppos/zeus-cli/bin/main.js preview --device \"Amazfit Balance 2\" --legacy-zpk-name --js2bin=false",
     "test": "node --test tests/*.test.js"
   },
