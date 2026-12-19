@@ -11,7 +11,7 @@ function render(h,filename,offset=0){
  if(i.type==='TEXT'){const lines=p.text.split('\n'),total=lines.length*p.text_size*1.1;lines.forEach((s,j)=>{xml+=text(s,p.x,p.y+(p.h-total)/2+p.text_size*.85+j*p.text_size*1.1,p.text_size,color(p.color),p.align_h,p.w);});}
  if(i.type==='BUTTON'&&!p.normal_src){xml+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.radius||0}" fill="${color(p.normal_color)}"/>`;xml+=text(p.text,p.x,p.y+p.h/2+p.text_size*.34,p.text_size,color(p.color),'center',p.w);}
  if(i.type==='BUTTON'&&p.normal_src==='back-arrow.png')xml+=`<path d="M${p.x+29} ${p.y+10}l-12 12 12 12m-11-12h23" fill="none" stroke="#c2ccd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
- if(i.type==='IMG'&&(p.src.startsWith('rings/')||['meal.png','flame.png'].includes(p.src)))xml+=`<image x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" href="data:image/png;base64,${fs.readFileSync(path.join('assets/balance-2',p.src)).toString('base64')}"/>`;
+ if(i.type==='IMG'&&(p.src.startsWith('food-summary')||p.src.startsWith('rings/')||['meal.png','flame.png'].includes(p.src)))xml+=`<image x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" href="data:image/png;base64,${fs.readFileSync(path.join('assets/balance-2',p.src)).toString('base64')}"/>`;
  if(i.type==='TEXT_IMG'){xml+=`<rect x="${p.x+8}" y="${p.y}" width="87" height="52" fill="#151b23"/>`;xml+=text('72',p.x,p.y+43,46,'#7cdda6','right',95);}
  if(i.type==='CANVAS'){xml+=`<g transform="translate(${p.x} ${p.y})">`;for(const s of i.strokes){
   if(s.kind==='line')xml+=`<path d="M${s.x1} ${s.y1}L${s.x2} ${s.y2}" fill="none" stroke="${color(s.color)}" stroke-width="${s.line_width||1}"/>`;
@@ -26,6 +26,6 @@ function render(h,filename,offset=0){
 const now=Date.now(),log=nutrition({totalKcal:1680,entries:[{time:now,name:'Yoghurt, oats & berries',kcal:480,protein:25,carbs:59,fat:16},{time:now,name:'Chicken, rice & avocado',kcal:780,protein:50,carbs:73,fat:32},{time:now,name:'Sandwich & protein milk',kcal:420,protein:30,carbs:48,fat:12}]},dayKey(now));
 const h=harness('index',{log});h.page.build();await new Promise(r=>setTimeout(r,150));h.page.snapshot.energy={date:dayKey(now),burnKcal:2040};h.page.paint();
 await render(h,'overview-vitals');await render(h,'overview-movement',780);await render(h,'overview-recovery',964);await render(h,'overview-macros',645);await render(h,'overview-calories',420);h.page.onDestroy();
-const f=harness('food',{log});f.page.build();await new Promise(r=>setImmediate(r));await render(f,'food-log');f.page.view.p.pos_y=-306;await render(f,'food-log-second');f.page.onDestroy();
+const f=harness('food',{log});f.page.build();await new Promise(r=>setImmediate(r));await render(f,'food-log');f.page.view.p.pos_y=-330;await render(f,'food-log-second');f.page.onDestroy();
 const g=harness('goals');g.page.build();await render(g,'goals');g.page.onDestroy();console.log('Rendered seven screens from the actual native widget adapter using sample data.');
 }main();

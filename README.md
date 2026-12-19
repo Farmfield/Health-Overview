@@ -100,3 +100,27 @@ transport fix; its bundled font remains useful for correctly encoded Unicode.
 ## 1.0.10: BioCharge card removed
 
 Removed the BioCharge card and its native Readiness shortcut. The remaining cards move up 92 px; heart rate, stress, calories, macros, movement and sleep are unchanged. The BioCharge digit assets and native binding code are no longer generated or packaged. All 30 automated checks pass.
+
+
+## 1.0.11: daily totals above the food list
+
+The approved combined card uses Food Log's existing 152 px intake ring and
+Eaten / Remaining / Exercise rows, followed by the overview's three daily macro
+rings. It sits above the meal entries in the scrolling list; every pagination
+batch retains whole-day totals. The header now shows Today's Food and the meal
+count. Empty days stay zero, unavailable values remain --, partial nutrients
+remain unknown, and over-goal intake is labelled accordingly.
+
+The calorie ring and three row icons are static artwork copied from the canonical
+Food Log assets for each target, under food-summary-rings/ and food-summary-*.png.
+They are bundled here so Health Overview builds independently of Food Log.
+No Food Log or phone-app files are changed. Direct food-page opening samples the
+native active-calorie counter once; navigation from the overview reuses its
+opening value. No extra phone request or timer is introduced.
+
+Build/preview now supply all six Balance 2 sources through a process-local Zeus
+catalogue extension, without modifying the global cache or node_modules.
+`npm run verify` validates the built archive, version, routes and summary assets.
+`node scripts/verify-package.cjs --source` validates source targets/assets before
+building. Preview generation verifies the bundle before producing its current QR
+and records the URL/generation time in preview-payload.json.

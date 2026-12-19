@@ -9,6 +9,7 @@ preview-url*.txt
 preview-payload.json
 preview-verification.json
 downloaded-preview.*
+downloaded-preview-*.zip
 
 # Private pairing configuration (copy helper-config.example.js)
 app-side/helper-config.js
